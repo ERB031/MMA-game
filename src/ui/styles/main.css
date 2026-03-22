@@ -1,0 +1,758 @@
+/* ============================================
+   MMA MANAGER — Dark retro management sim theme
+   ============================================ */
+
+:root {
+  --bg-dark: #0a0a0f;
+  --bg-panel: #12121a;
+  --bg-sidebar: #0e0e16;
+  --bg-card: #1a1a28;
+  --bg-hover: #222236;
+  --bg-input: #16162a;
+  --border: #2a2a44;
+  --border-light: #3a3a5a;
+  --text: #c8c8d8;
+  --text-dim: #7878a0;
+  --text-bright: #e8e8ff;
+  --accent: #ff4444;
+  --accent-dim: #aa2222;
+  --accent-gold: #ffaa22;
+  --accent-green: #44cc66;
+  --accent-blue: #4488ff;
+  --accent-purple: #aa66ff;
+  --stat-bar-bg: #222240;
+  --stat-bar-fill: #ff4444;
+  --win: #44cc66;
+  --loss: #ff4444;
+  --draw: #aaaaaa;
+  --font-mono: 'Courier New', 'Consolas', 'Monaco', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Screens ---- */
+.screen { display: none; height: 100%; }
+.screen.active { display: flex; }
+
+/* ---- Title Screen ---- */
+#title-screen {
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: radial-gradient(ellipse at center, #1a1028 0%, #0a0a0f 70%);
+}
+
+.title-box { text-align: center; }
+
+.title-art {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 30px;
+  text-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+.title-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.title-form label {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.title-form input, .title-form select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 8px 16px;
+  width: 320px;
+  text-align: center;
+}
+
+.title-form input:focus, .title-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(255, 68, 68, 0.2);
+}
+
+.start-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+  color: var(--text-bright);
+}
+
+.btn-primary {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  margin-top: 16px;
+  padding: 10px 40px;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 68, 68, 0.3);
+}
+
+.btn-advance {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.btn-advance:hover {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 68, 68, 0.3);
+}
+
+.btn-small {
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  padding: 4px 0;
+}
+
+.back-btn:hover { color: var(--text-bright); }
+
+/* ---- Game Screen Layout ---- */
+#game-screen {
+  display: none;
+  flex-direction: row;
+  height: 100%;
+}
+
+#game-screen.active { display: flex; }
+
+/* ---- Sidebar ---- */
+#sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+}
+
+#org-header {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#org-header h2 {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: bold;
+  word-wrap: break-word;
+}
+
+#sidebar-week {
+  color: var(--accent-gold);
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+#sidebar-stats {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-stat {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.sidebar-stat span {
+  color: var(--text-bright);
+}
+
+#nav-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  flex: 1;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.nav-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  border-left-color: var(--accent);
+  color: var(--text-bright);
+  background: var(--bg-panel);
+}
+
+/* ---- Main Content ---- */
+#main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: var(--bg-dark);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.panel h1 {
+  font-size: 18px;
+  color: var(--text-bright);
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+/* ---- Dashboard ---- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dash-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+.dash-card h3 {
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.dash-card-full {
+  grid-column: 1 / -1;
+}
+
+/* ---- Tables ---- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.data-table th {
+  text-align: left;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.data-table th:hover {
+  color: var(--text);
+}
+
+.data-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(42, 42, 68, 0.5);
+}
+
+.data-table tr:hover td {
+  background: var(--bg-hover);
+}
+
+.data-table tr.clickable {
+  cursor: pointer;
+}
+
+/* ---- Stat Bars ---- */
+.stat-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.stat-bar-track {
+  width: 80px;
+  height: 8px;
+  background: var(--stat-bar-bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.stat-bar-fill.elite { background: var(--accent-gold); }
+.stat-bar-fill.good { background: var(--accent-green); }
+.stat-bar-fill.average { background: var(--accent-blue); }
+.stat-bar-fill.poor { background: var(--accent); }
+
+/* ---- Roster Controls ---- */
+#roster-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#roster-controls select, #roster-controls input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+#roster-controls input { flex: 1; max-width: 250px; }
+
+/* ---- Fight Card Builder ---- */
+.fight-card-builder {
+  display: flex;
+  gap: 20px;
+}
+
+.card-slots {
+  flex: 1;
+}
+
+.card-slot {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-slot.main-event {
+  border-color: var(--accent-gold);
+}
+
+.card-slot-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.card-slot-matchup {
+  font-size: 13px;
+  color: var(--text-bright);
+}
+
+.fighter-picker {
+  flex: 1;
+  max-width: 340px;
+}
+
+.fighter-pick-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.fighter-pick-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-light);
+}
+
+.fighter-pick-item.selected {
+  border-color: var(--accent);
+  background: rgba(255, 68, 68, 0.1);
+}
+
+.fighter-pick-item.used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ---- Event Viewer / Fight Log ---- */
+.fight-result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.fight-result-card.main-event {
+  border-color: var(--accent-gold);
+}
+
+.fight-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.fight-result-method {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.fight-log-line {
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 2px 0;
+}
+
+.fight-log-line.highlight {
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.fight-log-line.finish {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.fight-log-line.crowd {
+  color: var(--accent-purple);
+  font-style: italic;
+}
+
+/* ---- News Feed ---- */
+.news-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  margin-bottom: 6px;
+}
+
+.news-item-week {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.news-item-text {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.news-item.hot {
+  border-left: 3px solid var(--accent);
+}
+
+.news-item.rivalry {
+  border-left: 3px solid var(--accent-gold);
+}
+
+/* ---- Rankings ---- */
+.rankings-wc-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.wc-tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.wc-tab:hover { border-color: var(--border-light); color: var(--text); }
+.wc-tab.active { border-color: var(--accent); color: var(--accent); }
+
+/* ---- Finances ---- */
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.finance-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  text-align: center;
+}
+
+.finance-card .value {
+  font-size: 20px;
+  color: var(--text-bright);
+  font-weight: bold;
+}
+
+.finance-card .label {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.finance-card .positive { color: var(--accent-green); }
+.finance-card .negative { color: var(--accent); }
+
+/* ---- Free Agents ---- */
+.sign-btn {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.sign-btn:hover {
+  background: var(--accent);
+}
+
+/* ---- Modal ---- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 24px;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 90%;
+}
+
+.modal-box h2 {
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+/* ---- Week Summary Modal ---- */
+.week-summary-item {
+  padding: 4px 0;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(42, 42, 68, 0.3);
+}
+
+/* ---- Fighter Detail ---- */
+.fighter-profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fighter-info-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+.fighter-info-section h3 {
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.fighter-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.fighter-name-big {
+  font-size: 22px;
+  color: var(--text-bright);
+  font-weight: bold;
+}
+
+.fighter-nickname {
+  color: var(--accent-gold);
+  font-style: italic;
+  font-size: 14px;
+}
+
+.fighter-record-big {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.fighter-record-big .wins { color: var(--win); }
+.fighter-record-big .losses { color: var(--loss); }
+
+/* ---- Settings ---- */
+.settings-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.save-slot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- Utility ---- */
+.text-accent { color: var(--accent); }
+.text-gold { color: var(--accent-gold); }
+.text-green { color: var(--accent-green); }
+.text-blue { color: var(--accent-blue); }
+.text-dim { color: var(--text-dim); }
+.text-bright { color: var(--text-bright); }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.flex { display: flex; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+.hidden { display: none !important; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  #sidebar { width: 180px; min-width: 180px; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .fighter-profile { grid-template-columns: 1fr; }
+  .finance-summary { grid-template-columns: 1fr; }
+}
+
+/* ---- Fight sim speed controls ---- */
+.sim-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.speed-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.speed-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Training ---- */
+.training-option {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.training-option:hover { border-color: var(--border-light); }
+.training-option.selected { border-color: var(--accent-green); background: rgba(68, 204, 102, 0.08); }
+
+/* ---- Animations ---- */
+@keyframes flash-red {
+  0%, 100% { background: var(--bg-card); }
+  50% { background: rgba(255, 68, 68, 0.15); }
+}
+
+.flash-damage { animation: flash-red 0.3s ease; }

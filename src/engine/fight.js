@@ -13,6 +13,16 @@ const ACTIONS = {
   submission: ['rear naked choke', 'guillotine', 'armbar', 'triangle', 'kimura', 'heel hook'],
 };
 
+const CROWD_REACTIONS = {
+  bigHit: ['The crowd erupts!', 'OH! What a shot!', 'The arena goes wild!', 'Huge impact!'],
+  knockdown: ['DOWN GOES ${name}!', '${name} is hurt badly!', 'He\'s on wobbly legs!', 'That rocked ${name}!'],
+  submission: ['IT\'S TIGHT! ${name} is looking for the tap!', '${name} has it locked in deep!', 'The submission is sunk in!'],
+  takedown: ['Beautiful takedown!', 'He drags ${name} to the mat!', 'Powerful level change!'],
+  escape: ['${name} shows incredible heart getting back up!', '${name} scrambles free!', 'Great escape by ${name}!'],
+  war: ['These two are going to war!', 'Back and forth action here!', 'What a fight!'],
+  finish: ['IT IS ALL OVER!', 'AND IT\'S DONE!', 'WHAT A FINISH!', 'STOP THE FIGHT!'],
+};
+
 function rollChance(percent) {
   return Math.random() * 100 < percent;
 }
@@ -67,10 +77,12 @@ export function simulateFight(fighter1, fighter2, rounds = 3) {
     const roundLog = simulateRound(f1, f2, round, log);
 
     if (f1.isKO) {
+      log.push(`[FINISH] ${pickRandom(CROWD_REACTIONS.finish)}`);
       result = { winner: fighter2, loser: fighter1, method: 'KO/TKO', round, log };
       break;
     }
     if (f2.isKO) {
+      log.push(`[FINISH] ${pickRandom(CROWD_REACTIONS.finish)}`);
       result = { winner: fighter1, loser: fighter2, method: 'KO/TKO', round, log };
       break;
     }
@@ -104,6 +116,20 @@ export function simulateFight(fighter1, fighter2, rounds = 3) {
     [fighter2.name]: extractStats(f2),
   };
 
+  // Calculate dominance score (how one-sided was it)
+  const totalDmgDealt = (100 - f2.hp) + (100 - f1.hp);
+  const winnerIsF1 = result.winner.id === fighter1.id;
+  const winnerDmg = winnerIsF1 ? (100 - f2.hp) : (100 - f1.hp);
+  result.dominanceScore = totalDmgDealt > 0 ? Math.round((winnerDmg / totalDmgDealt) * 100) : 50;
+
+  // Count close rounds (score difference <= 1)
+  const minRounds = Math.min(f1.roundScores.length, f2.roundScores.length);
+  let closeRounds = 0;
+  for (let i = 0; i < minRounds; i++) {
+    if (Math.abs(f1.roundScores[i] - f2.roundScores[i]) <= 1) closeRounds++;
+  }
+  result.closeRounds = closeRounds;
+
   return result;
 }
 
@@ -132,6 +158,7 @@ function simulateRound(f1, f2, roundNum, log) {
         const move = pickRandom(ACTIONS.grappling);
         if (success) {
           log.push(`${attacker.name} lands a ${move}!`);
+          log.push(`[CROWD] ${pickRandom(CROWD_REACTIONS.takedown)}`);
           attacker.totalTakedowns++;
           position = 'ground';
           attacker.stamina -= 5;
@@ -176,9 +203,16 @@ function simulateRound(f1, f2, roundNum, log) {
           defender.hp -= dmg;
           attacker.totalStrikesLanded++;
 
+          // Crowd reacts to big damage
+          if (dmg >= 8) {
+            log.push(`[CROWD] ${pickRandom(CROWD_REACTIONS.bigHit)}`);
+          }
+
           // Knockdown check on big shots
           if (isBigShot && dmg > 10 && rollChance(15 + dmg)) {
+            const kdReaction = pickRandom(CROWD_REACTIONS.knockdown).replace('${name}', defender.name);
             log.push(`${defender.name} is ROCKED! Knockdown!`);
+            log.push(`[CROWD] ${kdReaction}`);
             defender.knockdowns++;
             defender.hp -= 5;
           }
@@ -204,7 +238,9 @@ function simulateRound(f1, f2, roundNum, log) {
     } else if (position === 'ground') {
       if (rollChance(20 + defender.fighter.stats.wrestling / 3)) {
         position = 'standing';
+        const escReaction = pickRandom(CROWD_REACTIONS.escape).replace('${name}', defender.name);
         log.push(`${defender.name} gets back to the feet!`);
+        log.push(`[CROWD] ${escReaction}`);
         defender.stamina -= 5;
       } else if (rollChance(30) && (attacker.fighter.style === 'bjj' || attacker.fighter.style === 'balanced')) {
         // Submission attempt
@@ -217,7 +253,10 @@ function simulateRound(f1, f2, roundNum, log) {
         attacker.stamina -= 8;
 
         if (rollChance(subChance)) {
+          const subReaction = pickRandom(CROWD_REACTIONS.submission).replace('${name}', attacker.name);
+          log.push(`[CROWD] ${subReaction}`);
           log.push(`${attacker.name} locks in a ${move}! ${defender.name} taps out!`);
+          log.push(`[FINISH] ${pickRandom(CROWD_REACTIONS.finish)}`);
           roundLog.submission = { winner: attackerNum, move };
           return roundLog;
         } else {

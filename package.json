@@ -1,11 +1,17 @@
 {
   "name": "mma-manager",
-  "version": "0.1.0",
-  "description": "Text-based MMA manager game",
+  "version": "0.2.0",
+  "description": "Browser-based MMA manager/promoter game",
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "node test/test.js"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.0.1"
+  }
 }

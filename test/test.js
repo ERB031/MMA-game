@@ -95,9 +95,15 @@ assert(summary.week === 1, 'Summary shows correct week');
 assert(summary.budget > 0, 'Summary shows budget');
 
 // Advance week
-const events = game.advanceWeek();
+const weekResult = game.advanceWeek();
 assert(game.week === 2, 'Week advanced to 2');
-assert(Array.isArray(events), 'Advance week returns events array');
+assert(weekResult && Array.isArray(weekResult.events), 'Advance week returns result with events array');
+assert(weekResult.finances && typeof weekResult.finances.balance === 'number', 'Advance week includes financial data');
+
+// Check gym assignment
+const rosterAfter = game.getPlayerRoster();
+const fighterWithGym = rosterAfter.find(f => f.gymId);
+assert(fighterWithGym, 'Fighters are assigned gyms');
 
 console.log(`\n=== Results: ${passed} passed, ${failed} failed ===\n`);
 process.exit(failed > 0 ? 1 : 0);

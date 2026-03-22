@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMA Manager</title>
+  <link rel="stylesheet" href="/src/ui/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="title-screen" class="screen active">
+      <div class="title-box">
+        <pre class="title-art">
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          M M A    M A N A G E R                      ║
+║                                                      ║
+║    Build your fight promotion empire.                ║
+║    Sign fighters. Book bouts. Make history.          ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+        </pre>
+        <div class="title-form">
+          <label for="org-name-input">Enter your organization name:</label>
+          <input type="text" id="org-name-input" placeholder="Elite Fighting Championship" maxlength="40" />
+          <div class="start-options">
+            <label for="org-select">Or take over an existing org:</label>
+            <select id="org-select">
+              <option value="">— Create new org —</option>
+              <option value="ufc">Ultimate Fighting Championship</option>
+              <option value="pfl">Professional Fighters League</option>
+              <option value="one">ONE Championship</option>
+            </select>
+          </div>
+          <button id="start-btn" class="btn btn-primary">START GAME</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+      <nav id="sidebar">
+        <div id="org-header">
+          <h2 id="sidebar-org-name">—</h2>
+          <div id="sidebar-week" class="sidebar-stat">Week <span id="week-num">1</span></div>
+        </div>
+        <div id="sidebar-stats">
+          <div class="sidebar-stat">Budget: $<span id="sidebar-budget">0</span></div>
+          <div class="sidebar-stat">Rep: <span id="sidebar-rep">0</span></div>
+          <div class="sidebar-stat">Fans: <span id="sidebar-fans">0</span></div>
+          <div class="sidebar-stat">Revenue/wk: $<span id="sidebar-revenue">0</span></div>
+          <div class="sidebar-stat">Roster: <span id="sidebar-roster">0</span></div>
+        </div>
+        <div id="nav-menu">
+          <button class="nav-btn active" data-screen="dashboard">Dashboard</button>
+          <button class="nav-btn" data-screen="roster">Roster</button>
+          <button class="nav-btn" data-screen="book-event">Book Event</button>
+          <button class="nav-btn" data-screen="rankings">Rankings</button>
+          <button class="nav-btn" data-screen="finances">Finances</button>
+          <button class="nav-btn" data-screen="news">News</button>
+          <button class="nav-btn" data-screen="free-agents">Free Agents</button>
+          <button class="nav-btn" data-screen="settings">Settings</button>
+        </div>
+        <button id="advance-week-btn" class="btn btn-advance">ADVANCE WEEK ▶</button>
+      </nav>
+
+      <main id="main-content">
+        <!-- Dashboard -->
+        <div id="panel-dashboard" class="panel active">
+          <h1>Dashboard</h1>
+          <div id="dashboard-content"></div>
+        </div>
+
+        <!-- Roster -->
+        <div id="panel-roster" class="panel">
+          <h1>Roster</h1>
+          <div id="roster-controls">
+            <select id="roster-wc-filter"><option value="all">All Weight Classes</option></select>
+            <input type="text" id="roster-search" placeholder="Search fighters..." />
+          </div>
+          <div id="roster-table-container"></div>
+        </div>
+
+        <!-- Fighter Detail (overlay) -->
+        <div id="panel-fighter-detail" class="panel">
+          <button class="back-btn" data-back="roster">← Back to Roster</button>
+          <div id="fighter-detail-content"></div>
+        </div>
+
+        <!-- Book Event -->
+        <div id="panel-book-event" class="panel">
+          <h1>Book Fight Card</h1>
+          <div id="book-event-content"></div>
+        </div>
+
+        <!-- Event Viewer -->
+        <div id="panel-event-viewer" class="panel">
+          <button class="back-btn" data-back="dashboard">← Back</button>
+          <h1>Event Results</h1>
+          <div id="event-viewer-content"></div>
+        </div>
+
+        <!-- Rankings -->
+        <div id="panel-rankings" class="panel">
+          <h1>Rankings</h1>
+          <div id="rankings-content"></div>
+        </div>
+
+        <!-- Finances -->
+        <div id="panel-finances" class="panel">
+          <h1>Finances</h1>
+          <div id="finances-content"></div>
+        </div>
+
+        <!-- News -->
+        <div id="panel-news" class="panel">
+          <h1>News Feed</h1>
+          <div id="news-content"></div>
+        </div>
+
+        <!-- Free Agents -->
+        <div id="panel-free-agents" class="panel">
+          <h1>Free Agents</h1>
+          <div id="free-agents-content"></div>
+        </div>
+
+        <!-- Settings -->
+        <div id="panel-settings" class="panel">
+          <h1>Settings</h1>
+          <div id="settings-content"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal overlay for fight sim, negotiations, etc. -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div id="modal-content" class="modal-box"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/web-main.js"></script>
+</body>
+</html>
